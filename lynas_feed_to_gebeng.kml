@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Lynas Feed to Gebeng (Known Sources)</name>
+
+  <!-- Styles -->
+  <Style id="mine"><IconStyle><color>ff4444ff</color><scale>1.2</scale>
+    <Icon><href>http://maps.google.com/mapfiles/kml/paddle/red-circle.png</href></Icon></IconStyle></Style>
+  <Style id="process"><IconStyle><color>ff00a5ff</color><scale>1.2</scale>
+    <Icon><href>http://maps.google.com/mapfiles/kml/paddle/ltblu-blank.png</href></Icon></IconStyle></Style>
+  <Style id="plant"><IconStyle><color>ff00ff00</color><scale>1.2</scale>
+    <Icon><href>http://maps.google.com/mapfiles/kml/paddle/grn-stars.png</href></Icon></IconStyle></Style>
+  <Style id="port"><IconStyle><scale>1.1</scale>
+    <Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-circle.png</href></Icon></IconStyle></Style>
+  <Style id="route"><LineStyle><color>ff00a5ff</color><width>4</width></LineStyle></Style>
+
+  <!-- 1) Source mine -->
+  <Placemark>
+    <name>Mount Weld Mine & Concentrator (WA)</name>
+    <styleUrl>#mine</styleUrl>
+    <description><![CDATA[
+      <b>Role:</b> Ore source & concentration<br/>
+      <b>Owner:</b> Lynas Rare Earths<br/>
+      <b>Notes:</b> High-grade carbonatite deposit; ore concentrated on site. Feed proceeds to Kalgoorlie for C&L (MREC).<br/>
+      <a href="https://lynasrareearths.com/about-us/locations/mt-weld-western-australia/">Source</a>
+    ]]></description>
+    <Point><coordinates>122.5478,-28.8600,0</coordinates></Point>
+  </Placemark>
+
+  <!-- 2) Cracking & Leaching -->
+  <Placemark>
+    <name>Kalgoorlie Rare Earths Processing Facility (C&L)</name>
+    <styleUrl>#process</styleUrl>
+    <description><![CDATA[
+      <b>Role:</b> Cracking & Leaching → MREC<br/>
+      <b>Output:</b> Mixed Rare Earth Carbonate shipped to separation facilities (LAMP Gebeng, and future US plant).<br/>
+      <a href="https://lynasrareearths.com/kalgoorlie-western-australia/">Source</a>
+    ]]></description>
+    <!-- Approx Kalgoorlie CBD; adjust if you have precise plant coords -->
+    <Point><coordinates>121.466,-30.748,0</coordinates></Point>
+  </Placemark>
+
+  <!-- 3) Separation plant -->
+  <Placemark>
+    <name>Lynas Advanced Materials Plant (LAMP), Gebeng</name>
+    <styleUrl>#plant</styleUrl>
+    <description><![CDATA[
+      <b>Role:</b> Separation (NdPr, etc.)<br/>
+      <b>Location:</b> Gebeng Industrial Estate, near Kuantan Port.<br/>
+      <a href="https://lynasrareearths.com/kuantan-malaysia-2/">Source</a>
+    ]]></description>
+    <!-- Gebeng Industrial Estate centroid -->
+    <Point><coordinates>103.3786,3.9800,0</coordinates></Point>
+  </Placemark>
+
+  <!-- Optional: ports for logistics context -->
+  <Placemark>
+    <name>Fremantle Port (export)</name>
+    <styleUrl>#port</styleUrl>
+    <description><![CDATA[
+      <b>Role:</b> Export of Mt Weld concentrate/MREC from WA to Malaysia (historic flow).<br/>
+      <a href="https://www.epa.wa.gov.au/.../Mt%20Weld%20-%20Frequently%20Asked%20Question%20(FAQ).pdf">EPA WA FAQ (transport via Kalgoorlie → Fremantle)</a>
+    ]]></description>
+    <Point><coordinates>115.736, -32.056,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>Kuantan Port (import)</name>
+    <styleUrl>#port</styleUrl>
+    <description><![CDATA[
+      <b>Role:</b> Nearest deep-water port to Gebeng (≈5–8 km).<br/>
+      <a href="https://investinpahang.gov.my/invest-in-pahang/industrial-areas/gebeng-industrial-estate/">Proximity reference</a>
+    ]]></description>
+    <Point><coordinates>103.433,3.981,0</coordinates></Point>
+  </Placemark>
+
+  <!-- Routes (schematic) -->
+  <Placemark>
+    <name>Schematic Route: Mt Weld → Kalgoorlie → Fremantle → Kuantan → LAMP</name>
+    <styleUrl>#route</styleUrl>
+    <LineString>
+      <tessellate>1</tessellate>
+      <coordinates>
+        122.5478,-28.8600,0
+        121.466,-30.748,0
+        115.736,-32.056,0
+        103.433,3.981,0
+        103.3786,3.9800,0
+      </coordinates>
+    </LineString>
+  </Placemark>
+
+</Document>
+</kml>
